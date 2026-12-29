@@ -48,16 +48,16 @@ export function SiteLayout({ children }: SiteLayoutProps) {
 
       {/* Shared Site Header */}
       <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 lg:gap-6">
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2.5 min-w-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded"
+            className="flex items-center gap-2.5 shrink-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded"
           >
             <div className="w-8 h-8 shrink-0 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">
               M
             </div>
-            <div className="flex flex-col min-w-0">
+            <div className="flex flex-col shrink-0">
               <span className="font-headline text-title-md sm:text-title-lg text-light-on-surface leading-none whitespace-nowrap">
                 {SITE_INFO.brandShort}
               </span>
@@ -67,7 +67,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
             </div>
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 min-w-0">
             {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.id}
@@ -75,11 +75,11 @@ export function SiteLayout({ children }: SiteLayoutProps) {
                 activeOptions={{ exact: item.to === '/' }}
                 activeProps={{
                   className:
-                    'px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 bg-light-surface-container text-light-on-surface font-medium',
+                    'px-3 xl:px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 bg-light-surface-container text-light-on-surface font-medium',
                 }}
                 inactiveProps={{
                   className:
-                    'px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change',
+                    'px-3 xl:px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change',
                 }}
               >
                 {item.label}
@@ -92,7 +92,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
               to="/support"
               hash="quote-form"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change"
+              className="inline-flex items-center justify-center gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md sm:text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change"
             >
               <span>Request a Quote</span>
             </Link>
@@ -102,7 +102,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
               aria-controls="mobile-nav"
               aria-label="Toggle navigation menu"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 shrink-0 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3"
+            className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 sm:px-6 py-3"
           >
             <div className="flex flex-col gap-1">
               {PRIMARY_NAV.map((item) => (
