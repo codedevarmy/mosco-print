@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import {
   CheckCircle2,
   Compass,
@@ -5,13 +6,8 @@ import {
   Printer,
   Zap,
 } from 'lucide-react';
-import type { PageId } from '../data/siteData';
 
-interface ServicesPageProps {
-  onNavigate: (page: PageId, hash?: string) => void;
-}
-
-export function ServicesPage({ onNavigate }: ServicesPageProps) {
+export function ServicesPage() {
   return (
     <>
       <section className="border-b border-light-outline-variant bg-light-surface-container-lowest">
@@ -27,20 +23,19 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               Our print quality does more than just appeal to your merchandise. It provokes your thoughts, sharpens your brand presence, and delivers unmatched precision and vibrancy.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('support', 'quote-form')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
+              <Link
+                to="/support"
+                hash="quote-form"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors"
               >
                 <span>Request a Service Quote</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('infrastructure')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer"
+              </Link>
+              <Link
+                to="/infrastructure"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors"
               >
                 <span>Explore Our Machines</span>
-              </button>
+              </Link>
             </div>
           </div>
 

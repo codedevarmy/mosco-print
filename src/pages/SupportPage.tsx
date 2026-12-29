@@ -1,11 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { Link } from '@tanstack/react-router';
 import { CheckCircle2, Mail, Phone } from 'lucide-react';
-import { SITE_INFO, type PageId } from '../data/siteData';
+import { SITE_INFO } from '../data/siteData';
 
 interface SupportPageProps {
-  onNavigate: (page: PageId, hash?: string) => void;
   prefillProduct?: string;
-  onClearPrefill?: () => void;
 }
 
 const SUPPORT_TAGS = [
@@ -34,16 +33,16 @@ const PRINCIPLES = [
   },
 ];
 
-export function SupportPage({
-  onNavigate,
-  prefillProduct,
-  onClearPrefill,
-}: SupportPageProps) {
+export function SupportPage({ prefillProduct }: SupportPageProps) {
   const [fullName, setFullName] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [specs, setSpecs] = useState('');
+  const [specs, setSpecs] = useState(() =>
+    prefillProduct
+      ? `Interested in: ${prefillProduct}\nDimensions: \nBoard / GSM: \nEstimated quantity: `
+      : ''
+  );
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   useEffect(() => {
@@ -52,9 +51,8 @@ export function SupportPage({
         `Interested in: ${prefillProduct}\nDimensions: \nBoard / GSM: \nEstimated quantity: `
       );
       setSubmittedRef(null);
-      onClearPrefill?.();
     }
-  }, [prefillProduct, onClearPrefill]);
+  }, [prefillProduct]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -145,20 +143,18 @@ export function SupportPage({
               </div>
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact-us')}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-md hover:bg-light-surface-container transition-colors cursor-pointer"
+              <Link
+                to="/contact-us"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-md hover:bg-light-surface-container transition-colors"
               >
                 <span>Submit Feedback via Contact Us</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('services')}
-                className="font-body text-label-md text-light-secondary hover:underline cursor-pointer"
+              </Link>
+              <Link
+                to="/services"
+                className="font-body text-label-md text-light-secondary hover:underline"
               >
                 Explore Services
-              </button>
+              </Link>
             </div>
           </div>
         </div>

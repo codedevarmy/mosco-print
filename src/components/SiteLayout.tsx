@@ -1,29 +1,14 @@
 import { useState, type ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
 import { Menu, X } from 'lucide-react';
-import {
-  COMPANY_NAV,
-  PRIMARY_NAV,
-  SITE_INFO,
-  type PageId,
-} from '../data/siteData';
+import { COMPANY_NAV, PRIMARY_NAV, SITE_INFO } from '../data/siteData';
 
 interface SiteLayoutProps {
-  currentPage: PageId;
-  onNavigate: (page: PageId, hash?: string) => void;
   children: ReactNode;
 }
 
-export function SiteLayout({
-  currentPage,
-  onNavigate,
-  children,
-}: SiteLayoutProps) {
+export function SiteLayout({ children }: SiteLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const handleNav = (page: PageId, hash?: string) => {
-    setMobileMenuOpen(false);
-    onNavigate(page, hash);
-  };
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
@@ -64,10 +49,10 @@ export function SiteLayout({
       {/* Shared Site Header */}
       <header className="sticky top-0 z-30 border-b border-light-outline-variant bg-light-surface-container-lowest">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6">
-          <button
-            type="button"
-            onClick={() => handleNav('home')}
-            className="flex items-center gap-2.5 min-w-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded cursor-pointer"
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-2.5 min-w-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary rounded"
           >
             <div className="w-8 h-8 shrink-0 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">
               M
@@ -80,37 +65,37 @@ export function SiteLayout({
                 {SITE_INFO.estTag}
               </span>
             </div>
-          </button>
+          </Link>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
-            {PRIMARY_NAV.map((item) => {
-              const isActive = currentPage === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNav(item.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change cursor-pointer ${
-                    isActive
-                      ? 'bg-light-surface-container text-light-on-surface font-medium'
-                      : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+            {PRIMARY_NAV.map((item) => (
+              <Link
+                key={item.id}
+                to={item.to}
+                activeOptions={{ exact: item.to === '/' }}
+                activeProps={{
+                  className:
+                    'px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 bg-light-surface-container text-light-on-surface font-medium',
+                }}
+                inactiveProps={{
+                  className:
+                    'px-3.5 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change',
+                }}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleNav('support', 'quote-form')}
-              className="inline-flex items-center justify-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
+            <Link
+              to="/support"
+              hash="quote-form"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg whitespace-nowrap hover:bg-light-primary-container transition-colors duration-state-change"
             >
               <span>Request a Quote</span>
-            </button>
+            </Link>
             <button
               type="button"
               aria-expanded={mobileMenuOpen}
@@ -135,44 +120,37 @@ export function SiteLayout({
             className="md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-4 py-3"
           >
             <div className="flex flex-col gap-1">
-              {PRIMARY_NAV.map((item) => {
-                const isActive = currentPage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNav(item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`w-full text-left px-3 py-2.5 rounded font-body text-label-lg transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-light-surface-container text-light-on-surface font-medium'
-                        : 'text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+              {PRIMARY_NAV.map((item) => (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  activeOptions={{ exact: item.to === '/' }}
+                  activeProps={{
+                    className:
+                      'w-full block text-left px-3 py-2.5 rounded font-body text-label-lg bg-light-surface-container text-light-on-surface font-medium',
+                  }}
+                  inactiveProps={{
+                    className:
+                      'w-full block text-left px-3 py-2.5 rounded font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors',
+                  }}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
             <div className="mt-3 pt-3 border-t border-light-outline-variant flex flex-wrap gap-4 px-3 text-label-md font-body text-light-on-surface-variant">
-              {COMPANY_NAV.map((item) => {
-                const isActive = currentPage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNav(item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`cursor-pointer ${
-                      isActive
-                        ? 'text-light-on-surface font-medium'
-                        : 'hover:text-light-on-surface'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
+              {COMPANY_NAV.map((item) => (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  activeProps={{ className: 'text-light-on-surface font-medium' }}
+                  inactiveProps={{ className: 'hover:text-light-on-surface' }}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </nav>
         )}
@@ -185,18 +163,14 @@ export function SiteLayout({
       <footer className="border-t border-light-outline-variant bg-light-surface-container-lowest">
         <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-4 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => handleNav('home')}
-              className="flex items-center gap-2 text-left w-fit cursor-pointer"
-            >
+            <Link to="/" className="flex items-center gap-2 text-left w-fit">
               <div className="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">
                 M
               </div>
               <span className="font-headline text-title-lg text-light-on-surface">
                 {SITE_INFO.brandFull}
               </span>
-            </button>
+            </Link>
             <p className="font-body text-body-sm text-light-on-surface-variant max-w-xs">
               Leading offset printing and packaging facility in Bengaluru with 18+ years of delivering innovative packaging solutions and communication materials.
             </p>
@@ -207,36 +181,31 @@ export function SiteLayout({
             <ul className="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
               {PRIMARY_NAV.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNav(item.id)}
-                    className={`hover:text-light-on-surface transition-colors cursor-pointer ${
-                      currentPage === item.id ? 'text-light-on-surface font-medium' : ''
-                    }`}
+                  <Link
+                    to={item.to}
+                    activeOptions={{ exact: item.to === '/' }}
+                    activeProps={{ className: 'text-light-on-surface font-medium' }}
+                    inactiveProps={{ className: 'hover:text-light-on-surface transition-colors' }}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="md:col-span-2 flex flex-col gap-3">
-            <span className="font-mono text-label-sm text-light-on-surface">
-              COMPANY
-            </span>
+            <span className="font-mono text-label-sm text-light-on-surface">COMPANY</span>
             <ul className="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
               {COMPANY_NAV.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNav(item.id)}
-                    className={`hover:text-light-on-surface transition-colors cursor-pointer ${
-                      currentPage === item.id ? 'text-light-on-surface font-medium' : ''
-                    }`}
+                  <Link
+                    to={item.to}
+                    activeProps={{ className: 'text-light-on-surface font-medium' }}
+                    inactiveProps={{ className: 'hover:text-light-on-surface transition-colors' }}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>

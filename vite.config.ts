@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
+import {tanstackStart} from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
@@ -7,8 +8,12 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
-      react(),
       tailwindcss(),
+      tanstackStart({
+        srcDirectory: 'src',
+      }),
+      // React's Vite plugin must come after TanStack Start's Vite plugin.
+      react(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -34,12 +39,15 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
     resolve: {
+      tsconfigPaths: true,
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
     server: {
+      port: 3000,
+      host: '0.0.0.0',
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

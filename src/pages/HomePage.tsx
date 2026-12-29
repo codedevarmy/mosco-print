@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { Link, useNavigate } from '@tanstack/react-router';
 import {
   ArrowRight,
   Award,
@@ -10,15 +12,34 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
-import { HOME_FEATURED_PRODUCTS, IMAGES, type PageId } from '../data/siteData';
+import {
+  HOME_FEATURED_PRODUCTS,
+  IMAGES,
+  PRODUCTS,
+  type ProductItem,
+} from '../data/siteData';
 import { ResilientImage } from '../components/ResilientImage';
+import { ProductSpecModal } from '../components/ProductSpecModal';
 
-interface HomePageProps {
-  onNavigate: (page: PageId, hash?: string) => void;
-  onInspectProduct: (productId: string) => void;
-}
+export function HomePage() {
+  const navigate = useNavigate();
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(
+    null
+  );
 
-export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
+  const handleInspectProduct = (productId: string) => {
+    const found = PRODUCTS.find((item) => item.id === productId) ?? null;
+    setSelectedProduct(found);
+  };
+
+  const handleRequestQuote = (productName: string) => {
+    void navigate({
+      to: '/support',
+      search: { product: productName },
+      hash: 'quote-form',
+    });
+  };
+
   return (
     <>
       {/* Hero Section */}
@@ -45,21 +66,20 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('support', 'quote-form')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer"
+              <Link
+                to="/support"
+                hash="quote-form"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change"
               >
                 <ReceiptText className="w-4 h-4" aria-hidden="true" />
                 <span>Request a Custom Quote</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('products')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer"
+              </Link>
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change"
               >
                 <span>Explore 2,000+ Samples</span>
-              </button>
+              </Link>
             </div>
 
             <div className="pt-4 border-t border-light-outline-variant grid grid-cols-3 gap-6">
@@ -102,13 +122,12 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
                 <span className="font-mono text-label-sm text-light-on-surface-variant">
                   HEIDELBERG &amp; KOMORI PRESS FLEET
                 </span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('infrastructure')}
-                  className="font-body text-label-md text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                <Link
+                  to="/infrastructure"
+                  className="font-body text-label-md text-light-secondary hover:underline whitespace-nowrap shrink-0"
                 >
                   View press specs
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -126,14 +145,13 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
               From pre-press color calibration to automated die-cutting and dispatch, every stage is engineered for consistency.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('services')}
-            className="font-body text-label-lg text-light-secondary hover:underline inline-flex items-center gap-1 w-fit cursor-pointer"
+          <Link
+            to="/services"
+            className="font-body text-label-lg text-light-secondary hover:underline inline-flex items-center gap-1 w-fit"
           >
             <span>All printing services</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
@@ -191,13 +209,12 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
                 Custom-engineered structures for pharma, FMCG, retail, and luxury gifting.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('products')}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change w-fit cursor-pointer"
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors duration-state-change w-fit"
             >
               <span>View Full Catalog</span>
-            </button>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -209,7 +226,7 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
                 <div className="flex flex-col gap-4">
                   <button
                     type="button"
-                    onClick={() => onInspectProduct(item.id)}
+                    onClick={() => handleInspectProduct(item.id)}
                     className="block w-full text-left overflow-hidden rounded cursor-pointer group"
                   >
                     <ResilientImage
@@ -233,7 +250,7 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
                   </span>
                   <button
                     type="button"
-                    onClick={() => onInspectProduct(item.id)}
+                    onClick={() => handleInspectProduct(item.id)}
                     className="font-body text-label-md text-light-secondary hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Inspect specs
@@ -303,6 +320,12 @@ export function HomePage({ onNavigate, onInspectProduct }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      <ProductSpecModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onRequestQuote={handleRequestQuote}
+      />
     </>
   );
 }

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BadgeCheck, Cog, SlidersHorizontal } from 'lucide-react';
 import { IMAGES, PIPELINE_STAGES, type PipelineStage } from '../data/siteData';
 import { ResilientImage } from '../components/ResilientImage';
@@ -9,10 +8,15 @@ const STAGE_ICONS = {
   postpress: BadgeCheck,
 };
 
-export function InfrastructurePage() {
-  const [activeStageId, setActiveStageId] =
-    useState<PipelineStage['id']>('prepress');
+interface InfrastructurePageProps {
+  activeStageId?: PipelineStage['id'];
+  onStageChange?: (stage: PipelineStage['id']) => void;
+}
 
+export function InfrastructurePage({
+  activeStageId = 'prepress',
+  onStageChange,
+}: InfrastructurePageProps) {
   const activeStage =
     PIPELINE_STAGES.find((stage) => stage.id === activeStageId) ??
     PIPELINE_STAGES[0];
@@ -74,7 +78,7 @@ export function InfrastructurePage() {
                   id={`tab-${stage.id}`}
                   aria-selected={isSelected}
                   aria-controls={`panel-${stage.id}`}
-                  onClick={() => setActiveStageId(stage.id)}
+                  onClick={() => onStageChange?.(stage.id)}
                   className={`px-4 py-2 rounded font-body text-label-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-light-surface-container-lowest text-light-on-surface shadow-sm'
@@ -131,7 +135,7 @@ export function InfrastructurePage() {
               <button
                 key={stage.id}
                 type="button"
-                onClick={() => setActiveStageId(stage.id)}
+                onClick={() => onStageChange?.(stage.id)}
                 className={`text-left rounded-lg border p-6 shadow-sm flex flex-col gap-3 transition-colors cursor-pointer ${
                   isSelected
                     ? 'border-light-secondary bg-light-surface-container-low'

@@ -1,19 +1,14 @@
 import { useState } from 'react';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { Package, Printer, Sparkles, Truck } from 'lucide-react';
 import {
   PRODUCTS,
-  type PageId,
   type ProductCategory,
   type ProductItem,
 } from '../data/siteData';
 import { ResilientImage } from '../components/ResilientImage';
 import { PopDisplayGraphic } from '../components/PopDisplayGraphic';
-
-interface ProductsPageProps {
-  onNavigate: (page: PageId, hash?: string) => void;
-  onRequestProductQuote: (productName: string) => void;
-  onSelectProduct: (product: ProductItem) => void;
-}
+import { ProductSpecModal } from '../components/ProductSpecModal';
 
 const FILTER_TABS: Array<{ id: ProductCategory; label: string }> = [
   { id: 'all', label: 'All Products (5)' },
@@ -22,17 +17,34 @@ const FILTER_TABS: Array<{ id: ProductCategory; label: string }> = [
   { id: 'finish', label: 'Embellishments' },
 ];
 
+interface ProductsPageProps {
+  initialCategory?: ProductCategory;
+  onCategoryChange?: (category: ProductCategory) => void;
+}
+
 export function ProductsPage({
-  onNavigate,
-  onRequestProductQuote,
-  onSelectProduct,
+  initialCategory = 'all',
+  onCategoryChange,
 }: ProductsPageProps) {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
+  const navigate = useNavigate();
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(
+    null
+  );
+
+  const activeCategory = initialCategory;
 
   const filteredProducts =
     activeCategory === 'all'
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.category === activeCategory);
+
+  const handleRequestQuote = (productName: string) => {
+    void navigate({
+      to: '/support',
+      search: { product: productName },
+      hash: 'quote-form',
+    });
+  };
 
   return (
     <>
@@ -53,14 +65,14 @@ export function ProductsPage({
               Our product leaves a lasting impression with satisfaction and knowledge. We welcome our customers to come and experience our exclusive live sample gallery with more than 2,000 products.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('support', 'quote-form')}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change w-fit whitespace-nowrap shrink-0 cursor-pointer"
+          <Link
+            to="/support"
+            hash="quote-form"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-secondary text-light-on-secondary font-body text-label-lg hover:opacity-90 transition-opacity duration-state-change w-fit whitespace-nowrap shrink-0"
           >
             <Package className="w-4 h-4" aria-hidden="true" />
             <span>Book Sample Gallery Visit</span>
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -131,7 +143,7 @@ export function ProductsPage({
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveCategory(tab.id)}
+                  onClick={() => onCategoryChange?.(tab.id)}
                   className={`px-3.5 py-1.5 rounded font-body text-label-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-light-surface-container-lowest text-light-on-surface shadow-sm'
@@ -153,7 +165,7 @@ export function ProductsPage({
                 <div className="flex flex-col gap-4">
                   <button
                     type="button"
-                    onClick={() => onSelectProduct(product)}
+                    onClick={() => setSelectedProduct(product)}
                     className="block w-full text-left overflow-hidden rounded cursor-pointer group"
                     aria-label={`View specifications for ${product.name}`}
                   >
@@ -171,7 +183,7 @@ export function ProductsPage({
                     <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
-                        onClick={() => onSelectProduct(product)}
+                        onClick={() => setSelectedProduct(product)}
                         className="font-title text-title-lg text-light-on-surface hover:text-light-secondary transition-colors text-left cursor-pointer"
                       >
                         {product.name}
@@ -194,14 +206,14 @@ export function ProductsPage({
                 <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => onSelectProduct(product)}
+                    onClick={() => setSelectedProduct(product)}
                     className="font-mono text-label-sm text-light-on-surface-variant hover:text-light-secondary tabular-nums cursor-pointer"
                   >
                     {product.specLabel}
                   </button>
                   <button
                     type="button"
-                    onClick={() => onRequestProductQuote(product.name)}
+                    onClick={() => handleRequestQuote(product.name)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>Request Quote</span>
@@ -212,6 +224,12 @@ export function ProductsPage({
           </div>
         </div>
       </section>
+
+      <ProductSpecModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onRequestQuote={handleRequestQuote}
+      />
     </>
   );
 }

@@ -1,11 +1,7 @@
+import { Link } from '@tanstack/react-router';
 import { Gauge, Handshake, History, Palette } from 'lucide-react';
-import type { PageId } from '../data/siteData';
 
-interface WhyChooseUsPageProps {
-  onNavigate: (page: PageId, hash?: string) => void;
-}
-
-export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
+export function WhyChooseUsPage() {
   return (
     <>
       <section className="border-b border-light-outline-variant bg-light-surface-container-lowest">
@@ -90,20 +86,18 @@ export function WhyChooseUsPage({ onNavigate }: WhyChooseUsPageProps) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigate('contact-us')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
+            <Link
+              to="/contact-us"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors"
             >
               <span>Contact Our Team</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('products')}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors cursor-pointer"
+            </Link>
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container transition-colors"
             >
               <span>Browse Products</span>
-            </button>
+            </Link>
           </div>
         </div>
       </section>

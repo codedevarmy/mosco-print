@@ -1,3 +1,20 @@
+import heroOffsetPressImg from '../assets/images/hero_offset_press_1798548720251.jpg';
+import rigidBoxImg from '../assets/images/product_rigid_box_1798548719341.jpg';
+import monoCartonImg from '../assets/images/product_mono_carton_1798548718178.jpg';
+import fluteShipperImg from '../assets/images/product_flute_shipper_1798548722011.jpg';
+import digitalFoilingImg from '../assets/images/product_digital_foiling_1798548721948.jpg';
+import prepressStudioImg from '../assets/images/infra_prepress_studio_1798548722691.jpg';
+
+export type RoutePath =
+  | '/'
+  | '/products'
+  | '/services'
+  | '/infrastructure'
+  | '/support'
+  | '/about-us'
+  | '/why-choose-us'
+  | '/contact-us';
+
 export type PageId =
   | 'home'
   | 'products'
@@ -77,28 +94,28 @@ export const PAGE_TITLES: Record<PageId, string> = {
   'contact-us': 'Contact Us — Mosco Prints India Pvt Ltd',
 };
 
-export const PRIMARY_NAV: Array<{ id: PageId; label: string }> = [
-  { id: 'home', label: 'Home' },
-  { id: 'products', label: 'Products' },
-  { id: 'services', label: 'Services' },
-  { id: 'infrastructure', label: 'Infrastructure' },
-  { id: 'support', label: 'Support' },
+export const PRIMARY_NAV: Array<{ id: PageId; to: RoutePath; label: string }> = [
+  { id: 'home', to: '/', label: 'Home' },
+  { id: 'products', to: '/products', label: 'Products' },
+  { id: 'services', to: '/services', label: 'Services' },
+  { id: 'infrastructure', to: '/infrastructure', label: 'Infrastructure' },
+  { id: 'support', to: '/support', label: 'Support' },
 ];
 
-export const COMPANY_NAV: Array<{ id: PageId; label: string }> = [
-  { id: 'about-us', label: 'About Us' },
-  { id: 'why-choose-us', label: 'Why Choose Us' },
-  { id: 'contact-us', label: 'Contact Us' },
+export const COMPANY_NAV: Array<{ id: PageId; to: RoutePath; label: string }> = [
+  { id: 'about-us', to: '/about-us', label: 'About Us' },
+  { id: 'why-choose-us', to: '/why-choose-us', label: 'Why Choose Us' },
+  { id: 'contact-us', to: '/contact-us', label: 'Contact Us' },
 ];
 
 export const IMAGES = {
-  heroOffsetPress: '/src/assets/images/hero_offset_press_1798548720251.jpg',
-  rigidBox: '/src/assets/images/product_rigid_box_1798548719341.jpg',
-  monoCarton: '/src/assets/images/product_mono_carton_1798548718178.jpg',
-  popDisplay: '/src/assets/images/product_flute_shipper_1798548722011.jpg',
+  heroOffsetPress: heroOffsetPressImg,
+  rigidBox: rigidBoxImg,
+  monoCarton: monoCartonImg,
+  popDisplay: fluteShipperImg,
   popAdvertisement: '',
-  digitalFoiling: '/src/assets/images/product_digital_foiling_1798548721948.jpg',
-  prepressStudio: '/src/assets/images/infra_prepress_studio_1798548722691.jpg',
+  digitalFoiling: digitalFoilingImg,
+  prepressStudio: prepressStudioImg,
 };
 
 export const HOME_FEATURED_PRODUCTS = [
