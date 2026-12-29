@@ -6,6 +6,9 @@ import {nitro} from 'nitro/vite';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const isVercelTarget =
+  process.env.VERCEL === '1' || process.env.DEPLOY_TARGET === 'vercel';
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -13,9 +16,13 @@ export default defineConfig(() => {
       tanstackStart({
         srcDirectory: 'src',
       }),
-      nitro({
-        preset: 'vercel',
-      }),
+      ...(isVercelTarget
+        ? [
+            nitro({
+              preset: 'vercel',
+            }),
+          ]
+        : []),
       // React's Vite plugin must come after TanStack Start's Vite plugin.
       react(),
       // Copies src/assets into dist/ so root-relative URLs like
@@ -52,6 +59,7 @@ export default defineConfig(() => {
     server: {
       port: 3000,
       host: '0.0.0.0',
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
