@@ -20,7 +20,7 @@ export const Route = createFileRoute('/infrastructure')({
       {
         name: 'description',
         content:
-          'World-class pre-press studio, German & Japanese press floor, and automated post-press finishing line.',
+          'Integrated Bengaluru manufacturing facilities, pre-press to dispatch production operations, automated finishing capabilities, and quality-control infrastructure.',
       },
     ],
   }),

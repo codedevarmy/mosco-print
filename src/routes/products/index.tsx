@@ -1,15 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ProductsPage } from '../pages/ProductsPage';
-import type { ProductCategory } from '../data/siteData';
+import { ProductsPage } from '../../pages/ProductsPage';
+import type { ProductCategory } from '../../data/siteData';
 
 const VALID_CATEGORIES: ProductCategory[] = [
   'all',
   'packaging',
-  'display',
-  'finish',
+  'displays',
+  'commercial',
 ];
 
-export const Route = createFileRoute('/products')({
+export const Route = createFileRoute('/products/')({
   validateSearch: (search: Record<string, unknown>): { category?: ProductCategory } => {
     const raw = typeof search.category === 'string' ? search.category : undefined;
     if (raw && VALID_CATEGORIES.includes(raw as ProductCategory) && raw !== 'all') {
@@ -23,14 +23,14 @@ export const Route = createFileRoute('/products')({
       {
         name: 'description',
         content:
-          'Explore rigid boxes, mono cartons, flute & shipper boxes, P.O.P. displays, and digital foiling from our 2,000+ live sample gallery.',
+          'Explore rigid boxes, mono cartons, corrugated boxes, flute and shipper boxes, POP and retail displays, commercial printing, brochures and catalogues, promotional printing materials, and specialised packaging.',
       },
     ],
   }),
-  component: ProductsRoute,
+  component: ProductsIndexRoute,
 });
 
-function ProductsRoute() {
+function ProductsIndexRoute() {
   const { category } = Route.useSearch();
   const navigate = Route.useNavigate();
 

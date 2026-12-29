@@ -1,20 +1,22 @@
-import { useState } from 'react';
-import { Link, useNavigate } from '@tanstack/react-router';
-import { Package, Printer, Sparkles, Truck } from 'lucide-react';
-import {
-  PRODUCTS,
-  type ProductCategory,
-  type ProductItem,
-} from '../data/siteData';
+import { Link } from '@tanstack/react-router';
+import { ArrowRight, Package, Printer, Sparkles, Truck } from 'lucide-react';
+import { PRODUCTS, type ProductCategory } from '../data/siteData';
 import { ResilientImage } from '../components/ResilientImage';
-import { PopDisplayGraphic } from '../components/PopDisplayGraphic';
-import { ProductSpecModal } from '../components/ProductSpecModal';
 
 const FILTER_TABS: Array<{ id: ProductCategory; label: string }> = [
-  { id: 'all', label: 'All Products (5)' },
-  { id: 'packaging', label: 'Packaging & Cartons' },
-  { id: 'display', label: 'P.O.P. & Display' },
-  { id: 'finish', label: 'Embellishments' },
+  { id: 'all', label: `All Products (${PRODUCTS.length})` },
+  {
+    id: 'packaging',
+    label: `Packaging & Boxes (${PRODUCTS.filter((p) => p.category === 'packaging').length})`,
+  },
+  {
+    id: 'displays',
+    label: `Displays & Custom (${PRODUCTS.filter((p) => p.category === 'displays').length})`,
+  },
+  {
+    id: 'commercial',
+    label: `Commercial & Print (${PRODUCTS.filter((p) => p.category === 'commercial').length})`,
+  },
 ];
 
 interface ProductsPageProps {
@@ -26,11 +28,6 @@ export function ProductsPage({
   initialCategory = 'all',
   onCategoryChange,
 }: ProductsPageProps) {
-  const navigate = useNavigate();
-  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(
-    null
-  );
-
   const activeCategory = initialCategory;
 
   const filteredProducts =
@@ -38,31 +35,20 @@ export function ProductsPage({
       ? PRODUCTS
       : PRODUCTS.filter((p) => p.category === activeCategory);
 
-  const handleRequestQuote = (productName: string) => {
-    void navigate({
-      to: '/support',
-      search: { product: productName },
-      hash: 'quote-form',
-    });
-  };
-
   return (
     <>
       {/* Page Header */}
       <section className="border-b border-light-outline-variant bg-light-surface-container-lowest">
         <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-3 max-w-2xl">
-            <span
-              role="status"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm w-fit tabular-nums"
-            >
-              <span>2,000+ LIVE SAMPLE GALLERY</span>
+            <span className="font-mono text-label-sm text-light-secondary tabular-nums">
+              2,000+ LIVE SAMPLE GALLERY · CUSTOM QUOTED
             </span>
             <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface">
               Our product leaves a lasting impression.
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-variant text-pretty">
-              Our product leaves a lasting impression with satisfaction and knowledge. We welcome our customers to come and experience our exclusive live sample gallery with more than 2,000 products.
+              Explore nine core packaging and commercial printing categories produced in-house at our Bengaluru facility. Every order is custom engineered and quoted to your exact dimensions, board grade, finish, and volume.
             </p>
           </div>
           <Link
@@ -87,7 +73,7 @@ export function ProductsPage({
               Through product, we deliver value.
             </h2>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              With one of the latest and largest suites of digital printing presses, our experienced production team will print, finish, and dispatch your work back to you within committed time. We are experts in producing high-quality printing products—no matter how complex your requirements are, we&apos;ll print, finish, and ship them to destination.
+              With one of the latest and largest suites of offset and digital printing presses, our experienced production team will print, finish, and dispatch your work within committed time. Select any product below to review detailed specifications, applications, and request a custom quote.
             </p>
           </div>
           <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -120,13 +106,18 @@ export function ProductsPage({
 
       {/* Interactive Category Filter Tabs + Product Grid */}
       <section className="max-w-7xl mx-auto px-6 py-12 flex flex-col gap-8">
-        <div className="flex flex-col gap-2">
-          <span className="font-mono text-label-sm text-light-on-surface-variant">
-            PRODUCT CATALOGUE
-          </span>
-          <h2 className="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
-            Our products
-          </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <span className="font-mono text-label-sm text-light-on-surface-variant">
+              PRODUCT CATALOGUE
+            </span>
+            <h2 className="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">
+              Our products
+            </h2>
+          </div>
+          <p className="font-body text-body-sm text-light-on-surface-variant max-w-sm md:text-right">
+            All products are custom manufactured. Pricing is quoted per specification with no fixed catalogue prices.
+          </p>
         </div>
 
         <div className="flex flex-col gap-6">
@@ -163,31 +154,23 @@ export function ProductsPage({
                 className="h-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-5 shadow-sm flex flex-col justify-between gap-5"
               >
                 <div className="flex flex-col gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    className="block w-full text-left overflow-hidden rounded cursor-pointer group"
-                    aria-label={`View specifications for ${product.name}`}
+                  <Link
+                    to="/products/$slug"
+                    params={{ slug: product.slug }}
+                    className="block w-full overflow-hidden rounded group bg-light-surface-container-low"
+                    aria-label={`View details for ${product.name}`}
                   >
-                    {product.image ? (
-                      <ResilientImage
-                        src={product.image}
-                        alt={product.alt}
-                        className="w-full h-52 object-cover rounded transition-transform duration-surface-enter group-hover:scale-[1.02]"
-                      />
-                    ) : (
-                      <PopDisplayGraphic className="w-full h-52 rounded transition-transform duration-surface-enter group-hover:scale-[1.02]" />
-                    )}
-                  </button>
+                    <ResilientImage
+                      src={product.image}
+                      alt={product.alt}
+                      className="w-full h-52 object-cover rounded transition-transform duration-surface-enter group-hover:scale-[1.03]"
+                    />
+                  </Link>
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProduct(product)}
-                        className="font-title text-title-lg text-light-on-surface hover:text-light-secondary transition-colors text-left cursor-pointer"
-                      >
-                        {product.name}
-                      </button>
+                      <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                        {product.specLabel}
+                      </span>
                       <span
                         className={`font-mono text-label-sm px-2 py-0.5 rounded whitespace-nowrap shrink-0 ${
                           product.badgeTone === 'accent'
@@ -198,38 +181,43 @@ export function ProductsPage({
                         {product.badge}
                       </span>
                     </div>
+                    <h3 className="font-title text-title-lg text-light-on-surface">
+                      <Link
+                        to="/products/$slug"
+                        params={{ slug: product.slug }}
+                        className="hover:text-light-secondary transition-colors"
+                      >
+                        {product.name}
+                      </Link>
+                    </h3>
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       {product.description}
                     </p>
                   </div>
                 </div>
                 <div className="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProduct(product)}
-                    className="font-mono text-label-sm text-light-on-surface-variant hover:text-light-secondary tabular-nums cursor-pointer"
+                  <Link
+                    to="/products/$slug"
+                    params={{ slug: product.slug }}
+                    className="inline-flex items-center gap-1.5 font-body text-label-md text-light-secondary hover:underline whitespace-nowrap shrink-0"
                   >
-                    {product.specLabel}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRequestQuote(product.name)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    <span>View Details</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to="/support"
+                    search={{ product: product.name }}
+                    hash="quote-form"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Request Quote</span>
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
         </div>
       </section>
-
-      <ProductSpecModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-        onRequestQuote={handleRequestQuote}
-      />
     </>
   );
 }
