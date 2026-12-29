@@ -1,0 +1,6 @@
+{
+  "name": "Mosco Prints India Pvt Ltd",
+  "description": "Offset & digital printing and precision packaging showcase for Mosco Prints India Pvt Ltd, Bengaluru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
