@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import {tanstackStart} from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
+import {nitro} from 'nitro/vite';
 import path from 'path';
 import {defineConfig} from 'vite';
 
@@ -11,6 +12,9 @@ export default defineConfig(() => {
       tailwindcss(),
       tanstackStart({
         srcDirectory: 'src',
+      }),
+      nitro({
+        preset: 'vercel',
       }),
       // React's Vite plugin must come after TanStack Start's Vite plugin.
       react(),

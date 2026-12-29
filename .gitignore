@@ -1,6 +1,9 @@
 node_modules/
 build/
 dist/
+.output/
+.nitro/
+.vercel/
 coverage/
 .DS_Store
 *.log
